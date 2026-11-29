@@ -1,6 +1,8 @@
-from pages.login_page import LoginPage
-from selenium.webdriver.common.by import By
+import logging
 
+from pages.login_page import LoginPage
+
+logger = logging.getLogger(__name__)
 
 VALID_EMAIL = "manuel11@gmail.com"
 VALID_PASSWORD = "Manuel12345$"
@@ -12,6 +14,7 @@ UNREGISTERED_EMAIL = "unknown_user_987654@gmail.com"
 
 
 def test_login_success(driver):
+    logger.info("Test login with valid credentials")
     login_page = LoginPage(driver)
 
     login_page.open_login_page()
@@ -20,11 +23,12 @@ def test_login_success(driver):
     assert login_page.get_account_link_text() is not None, \
         "Login was not successful"
 
-    assert not login_page.is_login_error_shown(), \
+    assert not login_page.is_login_error_shown(timeout=2), \
         "Login error was displayed"
 
 
 def test_login_invalid_password(driver):
+    logger.info("Test login with invalid password")
     login_page = LoginPage(driver)
 
     login_page.open_login_page()
@@ -35,6 +39,7 @@ def test_login_invalid_password(driver):
 
 
 def test_login_invalid_email(driver):
+    logger.info("Test login with invalid email")
     login_page = LoginPage(driver)
 
     login_page.open_login_page()
@@ -45,6 +50,7 @@ def test_login_invalid_email(driver):
 
 
 def test_login_unregistered_email(driver):
+    logger.info("Test login with unregistered email")
     login_page = LoginPage(driver)
 
     login_page.open_login_page()
@@ -55,6 +61,7 @@ def test_login_unregistered_email(driver):
 
 
 def test_login_empty_email(driver):
+    logger.info("Test login with empty email")
     login_page = LoginPage(driver)
 
     login_page.open_login_page()
@@ -67,6 +74,7 @@ def test_login_empty_email(driver):
 
 
 def test_login_empty_password(driver):
+    logger.info("Test login with empty password")
     login_page = LoginPage(driver)
 
     login_page.open_login_page()
@@ -77,6 +85,7 @@ def test_login_empty_password(driver):
 
 
 def test_login_empty_email_password(driver):
+    logger.info("Test login with empty email and password")
     login_page = LoginPage(driver)
 
     login_page.open_login_page()

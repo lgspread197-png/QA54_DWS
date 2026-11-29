@@ -1,0 +1,14 @@
+2026-11-29 02:04:56 - conftest - INFO - Starting Chrome browser
+2026-11-29 02:05:00 - conftest - INFO - DemoWebShop website opened
+2026-11-29 02:05:00 - tests.test_shopping - INFO - Starting successful purchase test
+2026-11-29 02:05:00 - pages.login_page - INFO - Opening login page
+2026-11-29 02:05:01 - pages.login_page - INFO - Filling email
+2026-11-29 02:05:01 - pages.login_page - INFO - Clicking login button
+2026-11-29 02:05:02 - pages.shopping_page - INFO - Adding product to cart
+2026-11-29 02:05:02 - pages.shopping_page - INFO - Opening shopping cart
+2026-11-29 02:05:04 - pages.shopping_page - INFO - Proceeding to checkout
+2026-11-29 02:05:06 - pages.shopping_page - INFO - Confirming billing address
+2026-11-29 02:05:07 - pages.shopping_page - INFO - Confirming shipping method
+2026-11-29 02:05:09 - pages.shopping_page - INFO - Confirming order
+2026-11-29 02:05:11 - tests.test_shopping - INFO - Purchase completed successfully
+2026-11-29 02:05:11 - conftest - INFO - Closing Chrome browser

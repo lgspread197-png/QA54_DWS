@@ -1,9 +1,10 @@
 import uuid
+import logging
 
-from pages import registration_page
+
 from pages.registration_page import RegistrationPage
-from selenium.webdriver.common.by import By
 
+logger = logging.getLogger(__name__)
 
 VALID_GENDER = "Male"
 VALID_FIRST_NAME = "Vladimir"
@@ -20,22 +21,22 @@ MISMATCH_PASSWORD = "Another123$"
 
 EXISTING_EMAIL = "manuel11@gmail.com"
 
-#
-# def test_registration_success(driver):
-#     registration_page = RegistrationPage(driver)
-#
-#     registration_page.open_registration_page()
-#     registration_page.fill_gender(VALID_GENDER)
-#     registration_page.fill_first_name(VALID_FIRST_NAME)
-#     registration_page.fill_last_name(VALID_LAST_NAME)
-#     registration_page.fill_email_field(VALID_EMAIL)
-#     registration_page.fill_password_field(VALID_PASSWORD)
-#     registration_page.fill_password_confirmation_field(CONFIRM_PASSWORD)
-#     registration_page.click_on_registration_button()
-#
-#     assert registration_page.is_registration_info_displayed(), \
-#         "Registration was not successful"
-#
+
+def test_registration_success(driver):
+    logger.info("Test successful registration")
+    registration_page = RegistrationPage(driver)
+
+    fill_registration_form(
+        registration_page,
+        VALID_EMAIL,
+        VALID_PASSWORD,
+        CONFIRM_PASSWORD
+    )
+
+    assert registration_page.is_registration_info_displayed(), \
+        "Registration was not successful"
+
+
 # def test_registration_with_invalid_email(driver):
 #     registration_page = RegistrationPage(driver)
 #
@@ -124,6 +125,7 @@ def fill_registration_form(
 
 
 def test_registration_invalid_email(driver):
+    logger.info("Test registration with invalid email")
     registration_page = RegistrationPage(driver)
 
     fill_registration_form(
@@ -141,6 +143,7 @@ def test_registration_invalid_email(driver):
 
 
 def test_registration_short_password(driver):
+    logger.info("Test registration with short password")
     registration_page = RegistrationPage(driver)
 
     email = f"manuel_{uuid.uuid4().hex[:8]}@gmail.com"
@@ -159,8 +162,8 @@ def test_registration_short_password(driver):
     assert "at least 6 characters" in error
 
 
-
 def test_registration_passwords_do_not_match(driver):
+    logger.info("Test registration with mismatched passwords")
     registration_page = RegistrationPage(driver)
 
     email = f"manuel_{uuid.uuid4().hex[:8]}@gmail.com"
@@ -180,6 +183,7 @@ def test_registration_passwords_do_not_match(driver):
 
 
 def test_registration_existing_user(driver):
+    logger.info("Test registration with existing email")
     registration_page = RegistrationPage(driver)
 
     fill_registration_form(
@@ -195,6 +199,7 @@ def test_registration_existing_user(driver):
 
 
 def test_registration_empty_form(driver):
+    logger.info("Test registration with empty form")
     registration_page = RegistrationPage(driver)
 
     fill_registration_form(
@@ -230,6 +235,7 @@ def test_registration_empty_form(driver):
 
 
 def test_registration_without_first_name(driver):
+    logger.info("Test registration without first name")
     registration_page = RegistrationPage(driver)
 
     fill_registration_form(
@@ -248,6 +254,7 @@ def test_registration_without_first_name(driver):
 
 
 def test_registration_without_last_name(driver):
+    logger.info("Test registration without last name")
     registration_page = RegistrationPage(driver)
 
     email = f"manuel_{uuid.uuid4().hex[:8]}@gmail.com"
@@ -268,6 +275,7 @@ def test_registration_without_last_name(driver):
 
 
 def test_registration_without_email(driver):
+    logger.info("Test registration without email")
     registration_page = RegistrationPage(driver)
 
     fill_registration_form(
@@ -285,6 +293,7 @@ def test_registration_without_email(driver):
 
 
 def test_registration_without_password(driver):
+    logger.info("Test registration without password")
     registration_page = RegistrationPage(driver)
 
     email = f"manuel_{uuid.uuid4().hex[:8]}@gmail.com"
@@ -304,6 +313,7 @@ def test_registration_without_password(driver):
 
 
 def test_registration_without_confirm_password(driver):
+    logger.info("Test registration without confirm password")
     registration_page = RegistrationPage(driver)
 
     email = f"manuel_{uuid.uuid4().hex[:8]}@gmail.com"

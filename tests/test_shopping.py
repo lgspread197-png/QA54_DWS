@@ -1,12 +1,13 @@
+import logging
 from faker import Faker
 from pages.shopping_page import ShoppingPage
 from pages.login_page import LoginPage
 
-from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import WebDriverWait
-
+logger = logging.getLogger(__name__)
 fake = Faker()
+
 def test_adding_success(driver):
+    logger.info("Starting successful purchase test")
 
     login_page = LoginPage(driver)    # Авторизация
     login_page.open_login_page()
@@ -20,13 +21,16 @@ def test_adding_success(driver):
     shopping_page.set_quantity(1)    # Устанавливаем количество товара
     shopping_page.click_update_cart()
 
-    assert shopping_page.get_quantity() == "1"    # проверяет количество товара в корзине
+    assert shopping_page.get_quantity() == "1", \
+        "Product quantity in cart is incorrect"    # проверяет количество товара в корзине
 
     shopping_page.fill_check_box()    # Переход к оформлению заказа
     shopping_page.checkout_button()
 
-    assert shopping_page.is_page_redirected("/onepagecheckout")
-    assert shopping_page.is_billing_address_displayed()
+    assert shopping_page.is_page_redirected("/onepagecheckout"), \
+        "Checkout page was not opened"
+    assert shopping_page.is_billing_address_displayed(), \
+        "Billing address section is not displayed"
 
     shopping_page.select_billing_new_address("New Address")    # Заполнение Billing Address
     shopping_page.select_billing_country("Israel")
@@ -55,20 +59,29 @@ def test_adding_success(driver):
     shopping_page.choose_shipping_method_ground()    # Выбор способа доставки
     shopping_page.click_shipping_method_button()
 
-    shopping_page.wait_for_next_step()
+    # shopping_page.wait_for_next_step()
 
-    assert shopping_page.is_payment_method_displayed()
+    assert shopping_page.is_payment_method_displayed(), \
+        "Payment method section is not displayed"
 
     shopping_page.choose_payment_cash_on_delivery()    # Выбор способа оплаты Cash On Delivery
     shopping_page.click_payment_method_button()
 
-    shopping_page.wait_for_next_step()
+    # shopping_page.wait_for_next_step()
+
+    assert shopping_page.is_payment_info_displayed(), \
+        "Payment information section is not displayed"
 
     shopping_page.click_payment_info_button()    # Переход к Payment Information
 
-    shopping_page.wait_for_next_step()
+    # shopping_page.wait_for_next_step()
+
+    assert shopping_page.is_confirm_order_displayed(), \
+        "Confirm order button is not displayed"
 
     shopping_page.click_confirm_order()    # Подтверждение заказа
 
     assert shopping_page.get_order_completed_message() == (
-        "Your order has been successfully processed!")
+        "Your order has been successfully processed!"), "Order was not completed successfully"
+
+    logger.info("Purchase completed successfully")

@@ -1,11 +1,8 @@
-# логин \ пароль - manuel11@gmail.com   Manuel12345$
-import time
-from selenium.common import TimeoutException
+import logging
 from selenium.webdriver.common.by import By
 from pages.base_page import BasePage
-from selenium.webdriver.support import expected_conditions as EC, expected_conditions
-from selenium.webdriver.support.wait import WebDriverWait
 
+logger = logging.getLogger(__name__)
 
 class RegistrationPage(BasePage):
     REGISTRATION_LINK = (By.XPATH, "//a[normalize-space()='Register']")
@@ -15,12 +12,12 @@ class RegistrationPage(BasePage):
         "female": (By.ID, "gender-female"),
     }
 
-    FIRST_NAME_INPUT = (By.CSS_SELECTOR, "#FirstName")
-    LAST_NAME_INPUT = (By.CSS_SELECTOR, "#LastName")
-    EMAIL_INPUT = (By.CSS_SELECTOR, "#Email")
-    PASSWORD_INPUT = (By.CSS_SELECTOR, "#Password")
-    CONFIRM_PASSWORD_INPUT = (By.CSS_SELECTOR, "#ConfirmPassword")
-    BUTTON_REGISTRATION = (By.CSS_SELECTOR, "#register-button")
+    FIRST_NAME_INPUT = (By.ID, "FirstName")
+    LAST_NAME_INPUT = (By.ID, "LastName")
+    EMAIL_INPUT = (By.ID, "Email")
+    PASSWORD_INPUT = (By.ID, "Password")
+    CONFIRM_PASSWORD_INPUT = (By.ID, "ConfirmPassword")
+    BUTTON_REGISTRATION = (By.ID, "register-button")
 
     REGISTRATION_INFO = (By.CSS_SELECTOR, "div.header-links a.account")
 
@@ -41,6 +38,7 @@ class RegistrationPage(BasePage):
 
     def open_registration_page(self):
         # self.driver.find_element(*self.REGISTRATION_LINK).click()
+        logger.info("Opening registration page")
         self.click(self.REGISTRATION_LINK)
 
     def fill_gender(self, gender):
@@ -50,38 +48,45 @@ class RegistrationPage(BasePage):
             raise ValueError("Gender must be male or female")
 
         # self.driver.find_element(*self.GENDERS[gender]).click()
+        logger.info("Selecting gender")
         self.click(self.GENDERS[gender])
 
     def fill_first_name(self, firstname):
         # self.driver.find_element(*self.FIRST_NAME_INPUT).clear()
         # self.driver.find_element(*self.FIRST_NAME_INPUT).send_keys(firstname)
+        logger.info("Filling first name")
         self.fill_text_input(self.FIRST_NAME_INPUT, firstname)
 
     def fill_last_name(self, lastname):
         # self.driver.find_element(*self.LAST_NAME_INPUT).clear()
         # self.driver.find_element(*self.LAST_NAME_INPUT).send_keys(lastname)
+        logger.info("Filling last name")
         self.fill_text_input(self.LAST_NAME_INPUT, lastname)
 
     def fill_email_field(self, email):
         # self.driver.find_element(*self.EMAIL_INPUT).clear()
         # self.driver.find_element(*self.EMAIL_INPUT).send_keys(email)
+        logger.info("Filling email")
         self.fill_text_input(self.EMAIL_INPUT, email)
 
     def fill_password_field(self, password):
         # self.driver.find_element(*self.PASSWORD_INPUT).clear()
         # self.driver.find_element(*self.PASSWORD_INPUT).send_keys(password)
+        logger.info("Filling password")
         self.fill_text_input(self.PASSWORD_INPUT, password)
 
     def fill_password_confirmation_field(self, confirm_password):
         # self.driver.find_element(*self.CONFIRM_PASSWORD_INPUT).clear()
         # self.driver.find_element(*self.CONFIRM_PASSWORD_INPUT).send_keys(confirm_password)
+        logger.info("Filling password confirmation")
         self.fill_text_input(self.CONFIRM_PASSWORD_INPUT, confirm_password)
 
     def click_on_registration_button(self):
         # self.driver.find_element(*self.BUTTON_REGISTRATION).click()
+        logger.info("Clicking registration button")
         self.click(self.BUTTON_REGISTRATION)
 
-    def is_registration_info_displayed(self):
+    def is_registration_info_displayed(self) -> bool:
         # try:
         #     WebDriverWait(self.driver, timeout=10).until(
         #         EC.visibility_of_element_located(self.REGISTRATION_INFO)
@@ -115,14 +120,14 @@ class RegistrationPage(BasePage):
     #     )
     #     return error.text
 
-    def get_field_error(self, locator):
+    def get_field_error(self, locator) -> str | None:
         # element = WebDriverWait(self.driver, timeout=10).until(
         #     EC.visibility_of_element_located(locator)
         # )
         # return element.text
         return self.get_element_text(locator)
 
-    def get_validation_summary(self):
+    def get_validation_summary(self) -> str | None:
         # element = WebDriverWait(self.driver, timeout=10).until(
         #     EC.visibility_of_element_located(self.VALIDATION_SUMMARY)
         # )
