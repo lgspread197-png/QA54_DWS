@@ -1,6 +1,71 @@
-﻿.venv/
+﻿
+# Virtual environments
+.venv/
 .venv314/
+venv/
+env/
+ENV/
+
+# IDE
 .idea/
+.vscode/
+
+# Python cache / compiled files
 __pycache__/
+*.py[codz]
+*$py.class
+
+# Pytest
 .pytest_cache/
-*.pyc
+.tox/
+.nox/
+
+# Test reports / coverage
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+nosetests.xml
+*.cover
+*.py.cover
+.hypothesis/
+
+# Selenium screenshots and logs
+screenshots/
+logs/
+*.log
+
+# Environment variables / local settings
+.env
+.env.*
+!.env.example
+.envrc
+local_settings.py
+
+# Build / distribution
+build/
+dist/
+*.egg-info/
+.eggs/
+wheels/
+pip-wheel-metadata/
+
+# Python tools cache
+.mypy_cache/
+.dmypy.json
+.pyre/
+.pytype/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS temporary files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+tempCodeRunnerFile.py
+*.tmp
+*.bak

@@ -1,14 +1,49 @@
-2026-11-29 02:04:56 - conftest - INFO - Starting Chrome browser
-2026-11-29 02:05:00 - conftest - INFO - DemoWebShop website opened
-2026-11-29 02:05:00 - tests.test_shopping - INFO - Starting successful purchase test
-2026-11-29 02:05:00 - pages.login_page - INFO - Opening login page
-2026-11-29 02:05:01 - pages.login_page - INFO - Filling email
-2026-11-29 02:05:01 - pages.login_page - INFO - Clicking login button
-2026-11-29 02:05:02 - pages.shopping_page - INFO - Adding product to cart
-2026-11-29 02:05:02 - pages.shopping_page - INFO - Opening shopping cart
-2026-11-29 02:05:04 - pages.shopping_page - INFO - Proceeding to checkout
-2026-11-29 02:05:06 - pages.shopping_page - INFO - Confirming billing address
-2026-11-29 02:05:07 - pages.shopping_page - INFO - Confirming shipping method
-2026-11-29 02:05:09 - pages.shopping_page - INFO - Confirming order
-2026-11-29 02:05:11 - tests.test_shopping - INFO - Purchase completed successfully
-2026-11-29 02:05:11 - conftest - INFO - Closing Chrome browser
+2026-11-29 19:31:58 - conftest - INFO - Starting Chrome browser
+2026-11-29 19:32:05 - conftest - INFO - DemoWebShop website opened
+2026-11-29 19:32:05 - tests.test_login - INFO - Test login with valid credentials
+2026-11-29 19:32:05 - pages.login_page - INFO - Opening login page
+2026-11-29 19:32:06 - pages.login_page - INFO - Filling email
+2026-11-29 19:32:06 - pages.login_page - INFO - Clicking login button
+2026-11-29 19:32:09 - conftest - INFO - Closing Chrome browser
+2026-11-29 19:32:13 - conftest - INFO - Starting Chrome browser
+2026-11-29 19:32:17 - conftest - INFO - DemoWebShop website opened
+2026-11-29 19:32:17 - tests.test_login - INFO - Test login with invalid password
+2026-11-29 19:32:17 - pages.login_page - INFO - Opening login page
+2026-11-29 19:32:18 - pages.login_page - INFO - Filling email
+2026-11-29 19:32:18 - pages.login_page - INFO - Clicking login button
+2026-11-29 19:32:19 - conftest - INFO - Closing Chrome browser
+2026-11-29 19:32:22 - conftest - INFO - Starting Chrome browser
+2026-11-29 19:32:26 - conftest - INFO - DemoWebShop website opened
+2026-11-29 19:32:26 - tests.test_login - INFO - Test login with invalid email
+2026-11-29 19:32:26 - pages.login_page - INFO - Opening login page
+2026-11-29 19:32:26 - pages.login_page - INFO - Filling email
+2026-11-29 19:32:27 - pages.login_page - INFO - Clicking login button
+2026-11-29 19:32:27 - conftest - INFO - Closing Chrome browser
+2026-11-29 19:32:30 - conftest - INFO - Starting Chrome browser
+2026-11-29 19:32:33 - conftest - INFO - DemoWebShop website opened
+2026-11-29 19:32:33 - tests.test_login - INFO - Test login with unregistered email
+2026-11-29 19:32:33 - pages.login_page - INFO - Opening login page
+2026-11-29 19:32:34 - pages.login_page - INFO - Filling email
+2026-11-29 19:32:35 - pages.login_page - INFO - Clicking login button
+2026-11-29 19:32:35 - conftest - INFO - Closing Chrome browser
+2026-11-29 19:32:38 - conftest - INFO - Starting Chrome browser
+2026-11-29 19:32:41 - conftest - INFO - DemoWebShop website opened
+2026-11-29 19:32:41 - tests.test_login - INFO - Test login with empty email
+2026-11-29 19:32:41 - pages.login_page - INFO - Opening login page
+2026-11-29 19:32:42 - pages.login_page - INFO - Filling email
+2026-11-29 19:32:43 - pages.login_page - INFO - Clicking login button
+2026-11-29 19:32:43 - conftest - INFO - Closing Chrome browser
+2026-11-29 19:32:46 - conftest - INFO - Starting Chrome browser
+2026-11-29 19:32:50 - conftest - INFO - DemoWebShop website opened
+2026-11-29 19:32:50 - tests.test_login - INFO - Test login with empty password
+2026-11-29 19:32:50 - pages.login_page - INFO - Opening login page
+2026-11-29 19:32:50 - pages.login_page - INFO - Filling email
+2026-11-29 19:32:51 - pages.login_page - INFO - Clicking login button
+2026-11-29 19:32:51 - conftest - INFO - Closing Chrome browser
+2026-11-29 19:32:54 - conftest - INFO - Starting Chrome browser
+2026-11-29 19:32:58 - conftest - INFO - DemoWebShop website opened
+2026-11-29 19:32:58 - tests.test_login - INFO - Test login with empty email and password
+2026-11-29 19:32:58 - pages.login_page - INFO - Opening login page
+2026-11-29 19:32:58 - pages.login_page - INFO - Filling email
+2026-11-29 19:32:59 - pages.login_page - INFO - Clicking login button
+2026-11-29 19:32:59 - conftest - INFO - Closing Chrome browser
