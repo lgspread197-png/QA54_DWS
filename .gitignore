@@ -69,3 +69,7 @@ desktop.ini
 tempCodeRunnerFile.py
 *.tmp
 *.bak
+
+# Allure reports
+allure-results/
+allure-report/
