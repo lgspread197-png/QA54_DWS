@@ -1,4 +1,5 @@
 import logging
+import allure
 from selenium.webdriver.common.by import By
 from pages.base_page import BasePage
 
@@ -36,11 +37,13 @@ class RegistrationPage(BasePage):
     # def __init__(self, driver):
     #     self.driver = driver
 
+    @allure.step("Open registration page")
     def open_registration_page(self):
         # self.driver.find_element(*self.REGISTRATION_LINK).click()
         logger.info("Opening registration page")
         self.click(self.REGISTRATION_LINK)
 
+    @allure.step("Select gender")
     def fill_gender(self, gender):
         gender = gender.lower()
 
@@ -51,36 +54,42 @@ class RegistrationPage(BasePage):
         logger.info("Selecting gender")
         self.click(self.GENDERS[gender])
 
+    @allure.step("Enter first name")
     def fill_first_name(self, firstname):
         # self.driver.find_element(*self.FIRST_NAME_INPUT).clear()
         # self.driver.find_element(*self.FIRST_NAME_INPUT).send_keys(firstname)
         logger.info("Filling first name")
         self.fill_text_input(self.FIRST_NAME_INPUT, firstname)
 
+    @allure.step("Enter last name")
     def fill_last_name(self, lastname):
         # self.driver.find_element(*self.LAST_NAME_INPUT).clear()
         # self.driver.find_element(*self.LAST_NAME_INPUT).send_keys(lastname)
         logger.info("Filling last name")
         self.fill_text_input(self.LAST_NAME_INPUT, lastname)
 
+    @allure.step("Enter email")
     def fill_email_field(self, email):
         # self.driver.find_element(*self.EMAIL_INPUT).clear()
         # self.driver.find_element(*self.EMAIL_INPUT).send_keys(email)
         logger.info("Filling email")
         self.fill_text_input(self.EMAIL_INPUT, email)
 
+    @allure.step("Enter password")
     def fill_password_field(self, password):
         # self.driver.find_element(*self.PASSWORD_INPUT).clear()
         # self.driver.find_element(*self.PASSWORD_INPUT).send_keys(password)
         logger.info("Filling password")
         self.fill_text_input(self.PASSWORD_INPUT, password)
 
+    @allure.step("Confirm password")
     def fill_password_confirmation_field(self, confirm_password):
         # self.driver.find_element(*self.CONFIRM_PASSWORD_INPUT).clear()
         # self.driver.find_element(*self.CONFIRM_PASSWORD_INPUT).send_keys(confirm_password)
         logger.info("Filling password confirmation")
         self.fill_text_input(self.CONFIRM_PASSWORD_INPUT, confirm_password)
 
+    @allure.step("Click registration button")
     def click_on_registration_button(self):
         # self.driver.find_element(*self.BUTTON_REGISTRATION).click()
         logger.info("Clicking registration button")

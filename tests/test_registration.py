@@ -1,6 +1,6 @@
 import uuid
 import logging
-
+import allure
 
 from pages.registration_page import RegistrationPage
 
@@ -22,6 +22,10 @@ MISMATCH_PASSWORD = "Another123$"
 EXISTING_EMAIL = "manuel11@gmail.com"
 
 
+@allure.title("Successful user registration")
+@allure.description("User successfully registers with valid data")
+@allure.feature("REGISTRATION")
+@allure.story("Positive registration")
 def test_registration_success(driver):
     logger.info("Test successful registration")
     registration_page = RegistrationPage(driver)
@@ -123,7 +127,10 @@ def fill_registration_form(
     registration_page.click_on_registration_button()
 
 
-
+@allure.title("Registration with invalid email")
+@allure.description("Registration is rejected when email format is invalid")
+@allure.feature("REGISTRATION")
+@allure.story("Negative registration")
 def test_registration_invalid_email(driver):
     logger.info("Test registration with invalid email")
     registration_page = RegistrationPage(driver)
@@ -142,6 +149,10 @@ def test_registration_invalid_email(driver):
     assert "Wrong email" in error
 
 
+@allure.title("Registration with short password")
+@allure.description("Registration is rejected when password contains fewer than 6 characters")
+@allure.feature("REGISTRATION")
+@allure.story("Negative registration")
 def test_registration_short_password(driver):
     logger.info("Test registration with short password")
     registration_page = RegistrationPage(driver)
@@ -162,6 +173,10 @@ def test_registration_short_password(driver):
     assert "at least 6 characters" in error
 
 
+@allure.title("Registration with mismatched passwords")
+@allure.description("Registration is rejected when password and confirmation do not match")
+@allure.feature("REGISTRATION")
+@allure.story("Negative registration")
 def test_registration_passwords_do_not_match(driver):
     logger.info("Test registration with mismatched passwords")
     registration_page = RegistrationPage(driver)
@@ -182,6 +197,10 @@ def test_registration_passwords_do_not_match(driver):
     assert "do not match" in error
 
 
+@allure.title("Registration with existing email")
+@allure.description("Registration is rejected when email is already registered")
+@allure.feature("REGISTRATION")
+@allure.story("Negative registration")
 def test_registration_existing_user(driver):
     logger.info("Test registration with existing email")
     registration_page = RegistrationPage(driver)
@@ -198,6 +217,10 @@ def test_registration_existing_user(driver):
     assert "already exists" in error.lower()
 
 
+@allure.title("Registration with empty form")
+@allure.description("Validation errors are displayed when all required fields are empty")
+@allure.feature("REGISTRATION")
+@allure.story("Required fields validation")
 def test_registration_empty_form(driver):
     logger.info("Test registration with empty form")
     registration_page = RegistrationPage(driver)
@@ -234,6 +257,10 @@ def test_registration_empty_form(driver):
     assert password_error != ""
 
 
+@allure.title("Registration without first name")
+@allure.description("Validation error is displayed when first name is missing")
+@allure.feature("REGISTRATION")
+@allure.story("Required fields validation")
 def test_registration_without_first_name(driver):
     logger.info("Test registration without first name")
     registration_page = RegistrationPage(driver)
@@ -253,6 +280,10 @@ def test_registration_without_first_name(driver):
     assert error != ""
 
 
+@allure.title("Registration without last name")
+@allure.description("Validation error is displayed when last name is missing")
+@allure.feature("REGISTRATION")
+@allure.story("Required fields validation")
 def test_registration_without_last_name(driver):
     logger.info("Test registration without last name")
     registration_page = RegistrationPage(driver)
@@ -274,6 +305,10 @@ def test_registration_without_last_name(driver):
     assert error != ""
 
 
+@allure.title("Registration without email")
+@allure.description("Validation error is displayed when email is missing")
+@allure.feature("REGISTRATION")
+@allure.story("Required fields validation")
 def test_registration_without_email(driver):
     logger.info("Test registration without email")
     registration_page = RegistrationPage(driver)
@@ -292,6 +327,10 @@ def test_registration_without_email(driver):
     assert error != ""
 
 
+@allure.title("Registration without password")
+@allure.description("Validation error is displayed when password is missing")
+@allure.feature("REGISTRATION")
+@allure.story("Required fields validation")
 def test_registration_without_password(driver):
     logger.info("Test registration without password")
     registration_page = RegistrationPage(driver)
@@ -312,6 +351,10 @@ def test_registration_without_password(driver):
     assert error != ""
 
 
+@allure.title("Registration without password confirmation")
+@allure.description("Validation error is displayed when password confirmation is missing")
+@allure.feature("REGISTRATION")
+@allure.story("Required fields validation")
 def test_registration_without_confirm_password(driver):
     logger.info("Test registration without confirm password")
     registration_page = RegistrationPage(driver)

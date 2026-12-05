@@ -1,4 +1,5 @@
 import logging
+import allure
 from faker import Faker
 from pages.shopping_page import ShoppingPage
 from pages.login_page import LoginPage
@@ -6,6 +7,10 @@ from pages.login_page import LoginPage
 logger = logging.getLogger(__name__)
 fake = Faker()
 
+@allure.title("Successful product purchase")
+@allure.description("User successfully completes the purchase process")
+@allure.feature("SHOPPING")
+@allure.story("Successful purchase")
 def test_adding_success(driver):
     logger.info("Starting successful purchase test")
 
